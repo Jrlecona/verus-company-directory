@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Verus home">VERUS<span>Company Directory</span></a>
+  </div>
+</header>
+<main id="main" class="container">
+  <div class="intro">
+    <p class="eyebrow">A place for companies</p>
+    <h1>Good companies.<br />Easy to find.</h1>
+    <p class="muted">Build your directory. Discover businesses by name and domain.</p>
+  </div>
+  <app-company-form (created)="directory.refresh()" />
+  <app-company-directory #directory />
+</main>
+<footer class="container">Verus · Company Directory</footer>

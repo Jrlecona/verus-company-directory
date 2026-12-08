@@ -1,0 +1,60 @@
+<section class="panel" aria-labelledby="add-heading">
+  <h2 id="add-heading">Add a company</h2>
+  <p class="muted">Share a company and its official website.</p>
+  @if (success()) {
+    <div class="banner success" role="status">{{ success() }}</div>
+  }
+  @if (errors().length) {
+    <div class="banner error" role="alert">
+      @for (message of errors(); track $index) {
+        <p>{{ message }}</p>
+      }
+    </div>
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="submitting()" novalidate>
+    <fieldset [disabled]="submitting()">
+      <label for="company-name">Company Name</label>
+      <input
+        id="company-name"
+        formControlName="name"
+        autocomplete="organization"
+        required
+        aria-describedby="name-help name-errors"
+        [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+      />
+      <small id="name-help">2–150 characters.</small>
+      <div id="name-errors" class="field-error" aria-live="polite">
+        @if (form.controls.name.touched && form.controls.name.hasError('nameLength')) {
+          <p>Enter a company name with 2–150 characters.</p>
+        }
+        @for (message of fieldErrors()['name'] ?? []; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+      <label for="website-url">Website URL</label>
+      <input
+        id="website-url"
+        type="url"
+        formControlName="websiteUrl"
+        autocomplete="url"
+        placeholder="https://example.com"
+        required
+        aria-describedby="url-help url-errors"
+        [attr.aria-invalid]="form.controls.websiteUrl.touched && form.controls.websiteUrl.invalid"
+      />
+      <small id="url-help">Use an HTTP or HTTPS website relevant to the company name.</small>
+      <div id="url-errors" class="field-error" aria-live="polite">
+        @if (form.controls.websiteUrl.touched && form.controls.websiteUrl.hasError('websiteUrl')) {
+          <p>Enter a valid HTTP or HTTPS website URL.</p>
+        }
+        @for (message of fieldErrors()['websiteUrl'] ?? []; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+      <button type="submit">{{ submitting() ? 'Adding company…' : 'Add company' }}</button>
+    </fieldset>
+    @if (submitting()) {
+      <p class="muted" role="status">Submitting your company…</p>
+    }
+  </form>
+</section>

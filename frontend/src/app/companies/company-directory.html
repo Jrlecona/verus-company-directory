@@ -1,0 +1,67 @@
+@let directory = state();
+<section class="panel" aria-labelledby="directory-heading" [attr.aria-busy]="directory.loading">
+  <div class="section-heading">
+    <h2 id="directory-heading">Company Directory</h2>
+    <span class="muted">Find your next connection</span>
+  </div>
+  <form class="filters" [formGroup]="filters" (submit)="$event.preventDefault()" role="search">
+    <div>
+      <label for="search">Search companies</label
+      ><input
+        id="search"
+        type="search"
+        formControlName="search"
+        placeholder="Search by name or domain"
+      />
+    </div>
+    <div>
+      <label for="name-filter">Name filter</label
+      ><input id="name-filter" formControlName="name" placeholder="Company name" />
+    </div>
+    <div>
+      <label for="domain-filter">Domain filter</label
+      ><input id="domain-filter" type="search" formControlName="domain" placeholder="example.com" />
+    </div>
+  </form>
+  @if (directory.loading) {
+    <p class="empty" role="status">Loading companies…</p>
+  } @else if (directory.errors.length) {
+    <div class="banner error" role="alert">
+      @for (message of directory.errors; track $index) {
+        <p>{{ message }}</p>
+      }
+      <button type="button" class="secondary" (click)="refresh()">Try again</button>
+    </div>
+  } @else if (!directory.companies.length) {
+    <div class="empty" role="status">
+      @if (directory.query.search || directory.query.name || directory.query.domain) {
+        <h3>No matching companies</h3>
+        <p>Try another search or clear your filters.</p>
+        <button type="button" class="secondary" (click)="clearFilters()">Clear filters</button>
+      } @else {
+        <h3>Your directory starts here</h3>
+        <p>Add the first company using the form above.</p>
+      }
+    </div>
+  } @else {
+    <p class="result-count" role="status">
+      {{ directory.companies.length }}
+      {{ directory.companies.length === 1 ? 'company' : 'companies' }} found
+    </p>
+    <ul class="company-list">
+      @for (company of directory.companies; track company.id) {
+        <li class="company">
+          <div>
+            <h3>{{ company.name }}</h3>
+            <a [href]="company.websiteUrl" target="_blank" rel="noopener noreferrer"
+              >{{ company.domain }}<span class="sr-only"> (opens in a new tab)</span></a
+            >
+          </div>
+          @if (directory.query.search) {
+            <span class="score">Relevance {{ company.relevanceScore | number: '1.0-2' }}/100</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>
